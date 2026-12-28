@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 
-import { verifyAuth } from "../utils/authutils";
+import { verifyAuth } from "../utils/authUtils";
 
 const ProtectedRoute = ({ children }) => {
   const [status, setStatus] = useState("checking");

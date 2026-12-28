@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Users, Search, Layers, ShieldCheck, RefreshCw, AlertCircle, CalendarDays } from "lucide-react";
 
-import { getToken } from "../utils/authutils";
+import { getToken } from "../utils/authUtils";
 import AdminSidebar from "../Components/AdminSidebar";
 import "./AdminDashboard.css";
 

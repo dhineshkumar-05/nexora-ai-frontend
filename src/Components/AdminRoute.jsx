@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 
-import { verifyAdmin } from "../utils/authutils";
+import { verifyAdmin } from "../utils/authUtils";
 
 const AdminRoute = ({ children }) => {
   const [status, setStatus] = useState("checking");

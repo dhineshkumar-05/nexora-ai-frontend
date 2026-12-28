@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, useNavigate } from "react-router-dom";
-import logo from "../assets/nexora-Ai-logo.png";
+import logo from "../assets/Nexora-ai-logo.png";
 import {
   Home,
   Clapperboard,

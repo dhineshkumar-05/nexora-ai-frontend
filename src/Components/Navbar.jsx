@@ -25,14 +25,14 @@ import {
   Compass,
 } from "lucide-react";
 
-import logo from "../assets/nexora-Ai-logo.png";
+import logo from "../assets/Nexora-ai-logo.png";
 import robot2 from "../assets/robot2.png";
 import movie from "../assets/video.png";
 import job from "../assets/job.png";
 import courses from "../assets/courses.png";
 import products from "../assets/products.png";
 
-import { isLoggedIn, getHomePath } from "../utils/authutils";
+import { isLoggedIn, getHomePath } from "../utils/authUtils";
 import ExtensionNotice from "../Components/ExtensionNotice";
 
 /* =========================================

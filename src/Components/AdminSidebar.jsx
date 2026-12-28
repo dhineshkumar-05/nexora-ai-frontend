@@ -9,8 +9,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import logo from "../assets/nexora-Ai-logo.png";
-import { clearAuth } from "../utils/authutils";
+import logo from "../assets/Nexora-ai-logo.png";
+import { clearAuth } from "../utils/authUtils";
 import "./AdminSidebar.css";
 
 // Add `ready: true` to an item once its page and route exist.

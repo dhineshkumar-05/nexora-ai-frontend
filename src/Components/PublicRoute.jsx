@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Navigate } from "react-router-dom";
 
-import { isLoggedIn, verifyAuth, getHomePath } from "../utils/authutils";
+import { isLoggedIn, verifyAuth, getHomePath } from "../utils/authUtils";
 
 const PublicRoute = ({ children }) => {
   const [status, setStatus] = useState(() =>
