@@ -1,0 +1,329 @@
+.rsc-section {
+  margin: 28px 0;
+}
+
+.rsc-heading {
+  margin-bottom: 14px;
+}
+
+.rsc-heading h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f1f5ff;
+}
+
+.rsc-heading p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #8793ad;
+}
+
+/* The row that hides the overflow and fades the edges */
+.rsc-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.rsc-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Slides from left to right, in a seamless loop */
+.rsc-animate {
+  animation: rsc-slide 40s linear infinite;
+}
+
+.rsc-viewport:hover .rsc-animate,
+.rsc-viewport:focus-within .rsc-animate {
+  animation-play-state: paused;
+}
+
+@keyframes rsc-slide {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Search card */
+.rsc-card {
+  width: 290px;
+  flex-shrink: 0;
+  margin-right: 16px;
+  padding: 14px;
+  border: 1px solid #202b45;
+  border-radius: 16px;
+  background: #10182b;
+  color: #f1f5ff;
+}
+
+.rsc-search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #293451;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.16), rgba(168, 85, 247, 0.06));
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rsc-search:hover {
+  border-color: #818cf8;
+}
+
+.rsc-search-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(99, 102, 241, 0.25);
+  color: #c7d2fe;
+}
+
+.rsc-search-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rsc-search-text strong {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rsc-search-text small {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #8793ad;
+}
+
+.rsc-label {
+  margin: 12px 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #a5b4fc;
+}
+
+/* Recommendations */
+.rsc-recs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rsc-rec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 10px;
+  background: #0b1223;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+a.rsc-rec:hover {
+  background: #162040;
+}
+
+.rsc-rec-image {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1b2744;
+  color: #818cf8;
+}
+
+.rsc-rec-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rsc-rec-title {
+  font-size: 12px;
+  line-height: 1.4;
+  display: -webkit-box;
+  --webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rsc-empty {
+  padding: 10px 4px;
+  font-size: 12px;
+  color: #8793ad;
+}
+
+/* Loading */
+.rsc-skeleton {
+  height: 56px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #121b33, #1b2744, #121b33);
+  background-size: 200% 100%;
+  animation: rsc-shimmer 1.4s linear infinite;
+}
+
+.rsc-card-skeleton {
+  height: 250px;
+  border: none;
+}
+
+@keyframes rsc-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* Fewer than 3 searches: no sliding, just a normal row */
+.rsc-static {
+  overflow-x: auto;
+}
+
+/* People who prefer less motion: no sliding, scroll by hand */
+@media (prefers-reduced-motion: reduce) {
+  .rsc-animate {
+    animation: none;
+  }
+
+  .rsc-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* Heading with "View All" link */
+.rsc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.rsc-heading a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a5b4fc;
+  text-decoration: none;
+}
+
+.rsc-heading a:hover {
+  text-decoration: underline;
+}
+
+.rsc-message {
+  padding: 16px;
+  border: 1px solid #202b45;
+  border-radius: 12px;
+  background: #10182b;
+  font-size: 13px;
+  color: #aab5cb;
+}
+
+/* Big picture at the top of each search card */
+.rsc-cover {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  display: block;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #293451;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #312e81, #581c87);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rsc-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.rsc-cover:hover img {
+  transform: scale(1.06);
+}
+
+.rsc-cover-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.rsc-cover-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 8, 20, 0.9), rgba(5, 8, 20, 0.05) 65%);
+}
+
+.rsc-cover-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: rgba(8, 13, 29, 0.7);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.rsc-cover-text {
+  position: absolute;
+  left: 12px;
+  right: 34px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.rsc-cover-text strong {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rsc-cover-text small {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #cbd5e1;
+}
+
+.rsc-cover-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}
+
+.rsc-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

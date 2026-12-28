@@ -1,0 +1,69 @@
+/* =========================================
+   NEXORA AI - DISCOVER (Books, Recipes, Music)
+   Loaded after Products.css, which supplies the
+   layout, sidebar, search bar, cards and history.
+========================================= */
+
+.product-info .item-subtitle {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.product-info .item-detail {
+  margin: 0;
+  color: #77839f;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.item-tags span {
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(49, 224, 192, 0.12);
+  color: var(--p-accent);
+  font-size: 10px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Book covers and album art look better when they fill the frame */
+.discover-page .product-image img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Sidebar now has 8 links: tighten spacing so it fits shorter screens */
+.discover-page .products-nav {
+  gap: 6px;
+}
+
+.discover-page .products-logo {
+  margin-bottom: 36px;
+}
+
+@media (max-height: 760px) {
+  .discover-page .products-sidebar {
+    overflow-y: auto;
+  }
+}
+
+:root[data-theme="light"] .product-info .item-detail {
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .item-tags span {
+  background: rgba(15, 159, 139, 0.12);
+}

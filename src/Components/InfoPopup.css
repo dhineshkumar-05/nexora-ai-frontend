@@ -1,0 +1,102 @@
+.info-popup {
+  position: fixed;
+  inset: 0 0 0 auto; /* stick to the right side */
+  width: min(440px, 92vw);
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: #c0cbe0;
+  background: #101a32;
+  border: 0;
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 18px 0 0 18px;
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.4);
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+.info-popup[open] {
+  display: flex;
+  flex-direction: column;
+  animation: info-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.info-popup.closing[open] { animation: info-slide-out 0.25s ease-in both; }
+.info-popup::backdrop {
+  background: rgba(3, 7, 18, 0.65);
+  animation: info-fade 0.35s ease both;
+}
+.info-popup-body > * { animation: info-rise 0.4s 0.15s ease both; }
+body:has(.info-popup[open]) { overflow: hidden; }
+
+.info-popup-box { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.info-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+.info-popup-header h2 { margin: 0; color: #fff; font-size: 20px; }
+.info-popup-header button {
+  display: flex;
+  padding: 6px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.info-popup-body { padding: 16px 20px 22px; overflow-y: auto; }
+.info-popup-body h3 { margin: 18px 0 4px; color: #fff; font-size: 15px; }
+.info-popup-body p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.info-popup-body a { color: #8db5ff; }
+.info-date { color: #94a3b8; font-size: 12px; }
+
+.info-form { display: grid; gap: 14px; margin-top: 16px; }
+.info-form label { display: grid; gap: 6px; font-size: 14px; }
+.info-form input,
+.info-form select,
+.info-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font: inherit;
+  color: #f8fafc;
+  background: #0b1226;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+}
+.info-form button {
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #397cff, #865cf6);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:root[data-theme="light"] .info-popup { background: #fff; color: #475569; }
+:root[data-theme="light"] .info-popup h2,
+:root[data-theme="light"] .info-popup h3 { color: #17233d; }
+:root[data-theme="light"] .info-popup a { color: #315fc1; }
+:root[data-theme="light"] .info-form input,
+:root[data-theme="light"] .info-form select,
+:root[data-theme="light"] .info-form textarea { background: #f8faff; color: #17233d; }
+
+@keyframes info-slide-in { from { transform: translateX(100%); } }
+@keyframes info-slide-out { to { transform: translateX(100%); } }
+@keyframes info-fade { from { opacity: 0; } }
+@keyframes info-rise { from { opacity: 0; transform: translateX(20px); } }
+
+/* keep a tiny duration so the close event still fires */
+@media (prefers-reduced-motion: reduce) {
+  .info-popup[open],
+  .info-popup.closing[open] { animation-duration: 0.01ms; }
+  .info-popup::backdrop,
+  .info-popup-body > * { animation: none; }
+}

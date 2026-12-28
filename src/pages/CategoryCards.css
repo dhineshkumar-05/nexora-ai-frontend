@@ -1,0 +1,83 @@
+/* Background images for the Dashboard category cards */
+.category-card.movies,
+.category-card.jobs,
+.category-card.courses,
+.category-card.products,
+.category-card.books,
+.category-card.recipes,
+.category-card.music {
+  isolation: isolate;
+}
+
+.category-card.movies::before,
+.category-card.jobs::before,
+.category-card.courses::before,
+.category-card.products::before,
+.category-card.books::before,
+.category-card.recipes::before,
+.category-card.music::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-position: center;
+  background-size: cover;
+  animation: card-zoom 14s ease-in-out infinite alternate;
+}
+
+.category-card.movies::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/movies-banner.jpg");
+}
+
+.category-card.jobs::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/jobs-banner.jpg");
+}
+
+.category-card.courses::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/courses-banner.jpg");
+}
+
+.category-card.products::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/products-banner.jpg");
+}
+
+.category-card.books::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/books-banner.jpg");
+}
+
+.category-card.recipes::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/recipes-banner.jpg");
+}
+
+.category-card.music::before {
+  background-image:
+    linear-gradient(120deg, rgba(7, 12, 27, 0.92), rgba(7, 12, 27, 0.55)),
+    url("../assets/music-banner.jpg");
+}
+
+/* White text in both themes */
+.dashboard-layout .category-grid .category-card h3 {
+  color: #ffffff;
+}
+
+.dashboard-layout .category-grid .category-card p,
+.dashboard-layout .category-grid .category-card .category-label {
+  color: #dbe2f5;
+}
+
+@keyframes card-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(1.18) translate(-3%, -2%); }
+}

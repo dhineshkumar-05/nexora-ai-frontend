@@ -1,0 +1,152 @@
+/* =========================================
+   WATCHLIST PAGE
+   (sidebar, cards and grid come from Movies.css)
+========================================= */
+
+.watchlist-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.watchlist-pill.static {
+  cursor: default;
+}
+
+.watchlist-pill.static:hover {
+  transform: none;
+  box-shadow: none;
+  background: rgba(244, 114, 182, 0.1);
+}
+
+.watchlist-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid #743747;
+  border-radius: 20px;
+  background: transparent;
+  color: #fb7185;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.watchlist-clear-btn:hover:not(:disabled) {
+  background: #44202e;
+  transform: translateY(-2px);
+}
+
+.watchlist-clear-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.watchlist-clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.watchlist-browse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #397cff, #7950ff);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.watchlist-browse-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(121, 80, 255, 0.4);
+}
+
+.watchlist-browse-btn:active {
+  transform: scale(0.97);
+}
+
+.watchlist-note {
+  margin: 30px 0 0;
+  color: #71809f;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Heart icon on the empty state */
+.no-movies > .lucide-heart {
+  fill: rgba(166, 107, 255, 0.25);
+}
+
+/* ---------- Animations ---------- */
+
+/* Card slides away when removed */
+.movie-card.removing {
+  pointer-events: none;
+  animation: watchlist-out 0.35s cubic-bezier(0.55, 0, 0.55, 0.2) forwards !important;
+}
+
+@keyframes watchlist-out {
+  0%   { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: 0.8; translate: 0 12px; }
+}
+
+.watchlist-header-actions {
+  animation: movies-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.watchlist-note {
+  animation: movies-fade 0.7s ease 1s both;
+}
+
+/* Heart on the saved cards beats softly */
+.movie-card .watchlist-btn.saved svg {
+  animation: none;
+}
+
+.movie-card:hover .watchlist-btn.saved svg {
+  animation: movies-beat 1.2s ease-in-out infinite;
+}
+
+/* ---------- Light theme ---------- */
+
+:root[data-theme="light"] .watchlist-clear-btn {
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+:root[data-theme="light"] .watchlist-clear-btn:hover:not(:disabled) {
+  background: #fff1f2;
+}
+
+:root[data-theme="light"] .watchlist-note {
+  color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+  .watchlist-header-actions {
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchlist-header-actions,
+  .watchlist-note,
+  .movie-card:hover .watchlist-btn.saved svg {
+    animation: none !important;
+  }
+
+  .movie-card.removing {
+    display: none;
+  }
+}

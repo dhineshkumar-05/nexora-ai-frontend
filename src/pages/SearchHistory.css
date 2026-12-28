@@ -1,0 +1,1406 @@
+* {
+  box-sizing: border-box;
+}
+
+.history-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #0b1020;
+  color: #ffffff;
+}
+
+.history-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Topbar */
+
+.history-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 45px;
+}
+
+.history-back,
+.history-refresh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c4b5fd;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.history-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.history-refresh,
+.history-clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border: 1px solid #343b59;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 13px;
+}
+
+.history-refresh {
+  color: #c4b5fd;
+  background: #191f35;
+}
+
+.history-refresh:hover {
+  background: #292f4b;
+}
+
+.history-clear-btn {
+  color: #fca5a5;
+  background: #301d2b;
+  border-color: #713044;
+}
+
+.history-clear-btn:hover {
+  background: #49202e;
+}
+
+.history-refresh:disabled,
+.history-clear-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Header */
+
+.history-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.history-icon {
+  color: #a78bfa;
+  margin-bottom: 12px;
+}
+
+.history-header h1 {
+  font-size: 34px;
+  margin: 0 0 12px;
+}
+
+.history-header p {
+  color: #9ca3af;
+  font-size: 15px;
+}
+
+/* Statistics */
+
+.history-stats {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.history-stats > div {
+  min-width: 180px;
+  padding: 20px;
+  text-align: center;
+  background: #171e32;
+  border: 1px solid #2b3551;
+  border-radius: 14px;
+}
+
+.history-stats h2 {
+  color: #a78bfa;
+  font-size: 30px;
+  margin: 0 0 5px;
+}
+
+.history-stats p {
+  color: #9ca3af;
+  margin: 0;
+  font-size: 13px;
+}
+
+/* Category filters */
+
+.history-categories {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.history-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  color: #aab2c8;
+  background: #171e32;
+  border: 1px solid #343b59;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.history-category:hover {
+  color: #ffffff;
+  border-color: #8b5cf6;
+  background: #211d3b;
+}
+
+.history-category.active {
+  color: #ffffff;
+  background: #5429a5;
+  border-color: #8b5cf6;
+}
+
+.category-count {
+  min-width: 21px;
+  padding: 3px 6px;
+  text-align: center;
+  color: #c4b5fd;
+  background: #292345;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.history-category.active .category-count {
+  color: #ffffff;
+  background: #7548ca;
+}
+
+/* Search box */
+
+.history-search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 650px;
+  margin: 0 auto 30px;
+  padding: 14px 18px;
+  background: #171e32;
+  border: 1px solid #343b59;
+  border-radius: 12px;
+  color: #a78bfa;
+}
+
+.history-search-box:focus-within {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.history-search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 14px;
+}
+
+.history-search-box input::placeholder {
+  color: #78839c;
+}
+
+/* History list */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #171e32;
+  border: 1px solid #293450;
+  border-radius: 13px;
+  transition: 0.2s ease;
+}
+
+.history-card:hover {
+  border-color: #8b5cf6;
+  transform: translateY(-2px);
+}
+
+.history-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  height: 45px;
+  color: #a78bfa;
+  background: #292345;
+  border-radius: 11px;
+}
+
+.history-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-card-content h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.history-card-content p {
+  margin: 0 0 7px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.history-card-content span {
+  color: #a78bfa;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+/* Card actions */
+
+.history-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.history-open-link,
+.history-delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.history-open-link {
+  color: #a78bfa;
+}
+
+.history-open-link:hover {
+  background: #292345;
+}
+
+.history-delete-btn {
+  color: #f87171;
+}
+
+.history-delete-btn:hover {
+  color: #ffffff;
+  background: #7f1d2d;
+}
+
+.history-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Messages */
+
+.history-message {
+  padding: 45px 20px;
+  text-align: center;
+  color: #9ca3af;
+  background: #171e32;
+  border: 1px solid #293450;
+  border-radius: 13px;
+}
+
+.history-message p {
+  margin-top: 12px;
+}
+
+.history-error {
+  color: #fca5a5;
+}
+
+.history-error button {
+  padding: 9px 18px;
+  margin-top: 10px;
+  color: white;
+  background: #7c3aed;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Loading animation */
+
+.spin-icon {
+  animation: history-spin 1s linear infinite;
+}
+
+@keyframes history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton loading cards */
+
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background: #232c47;
+  border-radius: 8px;
+}
+
+.skeleton-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.skeleton-line {
+  height: 14px;
+  margin-bottom: 12px;
+}
+
+.skeleton-line.short {
+  width: 45%;
+  margin-bottom: 0;
+}
+
+.history-skeleton:hover {
+  transform: none;
+  border-color: #293450;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+  .history-page {
+    padding: 20px 14px;
+  }
+
+  .history-topbar {
+    align-items: flex-start;
+    margin-bottom: 35px;
+  }
+
+  .history-top-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .history-refresh,
+  .history-clear-btn {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .history-header h1 {
+    font-size: 27px;
+  }
+
+  .history-categories {
+    justify-content: flex-start;
+  }
+
+  .history-category {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  .history-card {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .history-card-content h3 {
+    font-size: 14px;
+  }
+
+  .history-card-actions {
+    flex-direction: column;
+  }
+}
+
+/* =================================
+   SEARCH HISTORY LIGHT THEME
+================================= */
+
+:root[data-theme="light"] .history-page {
+  background: #f5f7ff;
+  color: #172033;
+}
+
+:root[data-theme="light"] .history-back,
+:root[data-theme="light"] .history-refresh {
+  color: #6d4acb;
+}
+
+:root[data-theme="light"] .history-refresh {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-refresh:hover {
+  background: #eef2ff;
+}
+
+:root[data-theme="light"] .history-clear-btn {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #be123c;
+}
+
+:root[data-theme="light"] .history-clear-btn:hover {
+  background: #ffe4e6;
+}
+
+:root[data-theme="light"] .history-icon {
+  color: #7c3aed;
+}
+
+:root[data-theme="light"] .history-header p {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .history-stats > div {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-stats p {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .history-stats h2 {
+  color: #7c3aed;
+}
+
+:root[data-theme="light"] .history-category {
+  color: #475569;
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-category:hover {
+  color: #5b21b6;
+  background: #f3f0ff;
+  border-color: #8b5cf6;
+}
+
+:root[data-theme="light"] .history-category.active {
+  color: #ffffff;
+  background: #6d3acb;
+  border-color: #8b5cf6;
+}
+
+:root[data-theme="light"] .category-count {
+  color: #6d3acb;
+  background: #ede9fe;
+}
+
+:root[data-theme="light"] .history-category.active .category-count {
+  color: #ffffff;
+  background: #8b5cf6;
+}
+
+:root[data-theme="light"] .history-search-box {
+  background: #ffffff;
+  border-color: #dce3f0;
+  color: #7c3aed;
+}
+
+:root[data-theme="light"] .history-search-box input {
+  color: #172033;
+}
+
+:root[data-theme="light"] .history-search-box input::placeholder {
+  color: #94a3b8;
+}
+
+:root[data-theme="light"] .history-card {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-card:hover {
+  border-color: #8b5cf6;
+}
+
+:root[data-theme="light"] .history-card-icon {
+  color: #7c3aed;
+  background: #ede9fe;
+}
+
+:root[data-theme="light"] .history-card-content p {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .history-card-content span {
+  color: #7c3aed;
+}
+
+:root[data-theme="light"] .history-open-link {
+  color: #7c3aed;
+}
+
+:root[data-theme="light"] .history-open-link:hover {
+  background: #ede9fe;
+}
+
+:root[data-theme="light"] .history-delete-btn:hover {
+  color: #ffffff;
+  background: #be123c;
+}
+
+:root[data-theme="light"] .history-message {
+  color: #64748b;
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-error {
+  color: #dc2626;
+}
+
+:root[data-theme="light"] .skeleton-block {
+  background: #e8edf7;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+/* ---------- Page-load sequence ---------- */
+
+.history-page {
+  position: relative;
+  overflow: hidden;
+}
+
+.history-container {
+  position: relative;
+  z-index: 1;
+}
+
+.history-topbar {
+  animation: history-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.history-icon {
+  display: inline-block;
+  animation: history-icon-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both,
+    history-float 4s ease-in-out 1s infinite;
+}
+
+/* The clock hand sweeps around once in a while */
+.history-icon svg {
+  animation: history-tick 6s ease-in-out 1.5s infinite;
+}
+
+.history-header h1 {
+  animation: history-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.history-header p {
+  animation: history-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.history-stats > div {
+  animation: history-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.45s both;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.history-stats > div:hover {
+  transform: translateY(-3px);
+  border-color: #8b5cf6;
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.2);
+}
+
+.history-category {
+  animation: history-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(0.55s + var(--i, 0) * 0.06s);
+}
+
+.history-search-box {
+  animation: history-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ---------- Back link, buttons, filters ---------- */
+
+.history-back svg {
+  transition: transform 0.3s ease;
+}
+
+.history-back:hover svg {
+  transform: translateX(-5px);
+}
+
+.history-refresh svg {
+  transition: transform 0.4s ease;
+}
+
+.history-refresh:hover:not(:disabled) svg:not(.spin-icon) {
+  transform: rotate(180deg);
+}
+
+.history-clear-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.history-clear-btn:hover:not(:disabled) svg {
+  animation: history-shake 0.4s ease;
+}
+
+.history-refresh,
+.history-clear-btn,
+.history-category {
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.2s ease, box-shadow 0.25s ease;
+}
+
+.history-refresh:hover:not(:disabled),
+.history-clear-btn:hover:not(:disabled),
+.history-category:hover {
+  transform: translateY(-2px);
+}
+
+.history-refresh:active:not(:disabled),
+.history-clear-btn:active:not(:disabled),
+.history-category:active {
+  transform: scale(0.95);
+}
+
+.history-category.active {
+  box-shadow: 0 4px 18px rgba(117, 72, 202, 0.45);
+}
+
+.history-category svg {
+  transition: transform 0.3s ease;
+}
+
+.history-category:hover svg {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+/* Counts pop when they change */
+.category-count {
+  animation: history-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Search icon wakes up on focus */
+.history-search-box > svg {
+  transition: transform 0.3s ease;
+}
+
+.history-search-box:focus-within > svg {
+  transform: scale(1.2) rotate(-10deg);
+}
+
+/* ---------- History cards ---------- */
+
+.history-card {
+  position: relative;
+  animation: history-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.06s);
+  transition: border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.history-card:hover {
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.15);
+}
+
+/* Accent bar slides in on hover */
+.history-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #8b5cf6, #5429a5);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.history-card:hover::before {
+  transform: scaleY(1);
+}
+
+.history-card-icon {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease;
+}
+
+.history-card:hover .history-card-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.history-open-link:hover svg {
+  animation: history-nudge 0.5s ease;
+}
+
+.history-open-link,
+.history-delete-btn {
+  transition: background 0.2s ease, color 0.2s ease,
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.history-open-link:hover,
+.history-delete-btn:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.history-delete-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+/* Slide away when deleted */
+.history-card.removing {
+  overflow: hidden;
+  pointer-events: none;
+  animation: history-out 0.38s cubic-bezier(0.55, 0, 0.55, 0.2) forwards !important;
+}
+
+/* ---------- Skeleton shimmer ---------- */
+
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+  animation: history-shimmer 1.4s ease-in-out infinite;
+}
+
+:root[data-theme="light"] .skeleton-block::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+}
+
+/* ---------- Empty / error messages ---------- */
+
+.history-message {
+  animation: history-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.history-message > svg {
+  animation: history-float 3.5s ease-in-out infinite;
+}
+
+.history-error {
+  animation:
+    history-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+    history-shake 0.45s ease 0.15s both;
+}
+
+.history-error button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-error button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.4);
+}
+
+/* ---------- Background orbs ---------- */
+
+.history-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.history-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: #7c3aed;
+  animation: history-drift-a 20s ease-in-out infinite alternate;
+}
+
+.history-orb-2 {
+  width: 460px;
+  height: 460px;
+  bottom: -160px;
+  right: -120px;
+  background: #4f46e5;
+  animation: history-drift-b 24s ease-in-out infinite alternate;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes history-drop {
+  from { opacity: 0; translate: 0 -20px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes history-rise {
+  from { opacity: 0; translate: 0 22px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes history-pop {
+  from { opacity: 0; scale: 0.85; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes history-icon-in {
+  from { opacity: 0; scale: 0.3; rotate: -120deg; }
+  to   { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@keyframes history-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -7px; }
+}
+
+@keyframes history-tick {
+  0%, 80%, 100% { transform: rotate(0); }
+  90%           { transform: rotate(-20deg); }
+}
+
+@keyframes history-card-in {
+  from { opacity: 0; translate: -24px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes history-out {
+  0%   { opacity: 1; translate: 0 0; max-height: 200px; }
+  60%  { opacity: 0; translate: 70px 0; max-height: 200px; }
+  100% {
+    opacity: 0;
+    translate: 70px 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: -7px;
+    margin-bottom: -7px;
+    border-width: 0;
+  }
+}
+
+@keyframes history-shimmer {
+  to { transform: translateX(100%); }
+}
+
+@keyframes history-shake {
+  0%, 100% { translate: 0 0; }
+  20%      { translate: -5px 0; }
+  40%      { translate: 5px 0; }
+  60%      { translate: -3px 0; }
+  80%      { translate: 2px 0; }
+}
+
+@keyframes history-nudge {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 3px -3px; }
+}
+
+@keyframes history-drift-a {
+  to { transform: translate(120px, 90px) scale(1.2); }
+}
+
+@keyframes history-drift-b {
+  to { transform: translate(-120px, -80px) scale(1.15); }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .history-topbar,
+  .history-icon,
+  .history-icon svg,
+  .history-header h1,
+  .history-header p,
+  .history-stats > div,
+  .history-category,
+  .history-search-box,
+  .category-count,
+  .history-card,
+  .history-message,
+  .history-message > svg,
+  .history-error,
+  .history-orb,
+  .skeleton-block::after {
+    animation: none !important;
+  }
+
+  /* Deleting still removes the card instantly */
+  .history-card.removing {
+    display: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================
+   TASK 1: HEADER AND SEARCH BAR ON THE LEFT
+========================================= */
+
+/* Heading block: smaller and aligned to the left corner */
+.history-header {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.history-icon {
+  margin-bottom: 8px;
+}
+
+.history-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.history-header h1 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.history-header p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Search bar: moved to the left corner */
+.history-search-box {
+  max-width: 520px;
+  margin: 0 0 30px 0;
+}
+
+/* =========================================
+   TASK 1 (UPDATED): FULL-LENGTH SEARCH BAR + BURGER MENU
+   Paste this at the very bottom of SearchHistory.css
+========================================= */
+
+/* Row that holds the search bar and the dropdown */
+.history-search-row {
+  position: relative;
+  margin: 0 0 30px 0;
+}
+
+/* Search bar now runs the full length */
+.history-search-row .history-search-box {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Burger button at the end of the search bar */
+.history-menu-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin: -6px -8px -6px 0;
+  color: #c4b5fd;
+  background: #211d3b;
+  border: 1px solid #343b59;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.history-menu-btn:hover,
+.history-menu-btn.open {
+  color: #ffffff;
+  background: #5429a5;
+  border-color: #8b5cf6;
+}
+
+.history-menu-btn:active {
+  transform: scale(0.94);
+}
+
+/* Small dot shows a category filter is active */
+.history-menu-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: #f472b6;
+  border: 2px solid #171e32;
+  border-radius: 50%;
+}
+
+/* Dropdown list */
+.history-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 270px;
+  max-width: 100%;
+  padding: 8px;
+  background: #171e32;
+  border: 1px solid #343b59;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  animation: history-menu-in 0.2s ease both;
+}
+
+.history-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  color: #aab2c8;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.history-menu-item:hover {
+  color: #ffffff;
+  background: #211d3b;
+}
+
+.history-menu-item.active {
+  color: #ffffff;
+  background: #5429a5;
+}
+
+.history-menu-label {
+  flex: 1;
+}
+
+.history-menu-item.active .category-count {
+  color: #ffffff;
+  background: #7548ca;
+}
+
+@keyframes history-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Light theme */
+:root[data-theme="light"] .history-menu-btn {
+  color: #6d3acb;
+  background: #ede9fe;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-menu-btn:hover,
+:root[data-theme="light"] .history-menu-btn.open {
+  color: #ffffff;
+  background: #6d3acb;
+}
+
+:root[data-theme="light"] .history-menu-dot {
+  border-color: #ffffff;
+}
+
+:root[data-theme="light"] .history-menu {
+  background: #ffffff;
+  border-color: #dce3f0;
+  box-shadow: 0 16px 40px rgba(60, 80, 140, 0.18);
+}
+
+:root[data-theme="light"] .history-menu-item {
+  color: #475569;
+}
+
+:root[data-theme="light"] .history-menu-item:hover {
+  color: #5b21b6;
+  background: #f3f0ff;
+}
+
+:root[data-theme="light"] .history-menu-item.active {
+  color: #ffffff;
+  background: #6d3acb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-menu {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   TASK 1 (UPDATED): FULL-LENGTH SEARCH BAR + BURGER MENU
+   Paste this at the very bottom of SearchHistory.css
+========================================= */
+
+/* Row that holds the search bar and the dropdown */
+.history-search-row {
+  position: relative;
+  margin: 0 0 30px 0;
+}
+
+/* Search bar now runs the full length */
+.history-search-row .history-search-box {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+/* Burger button at the end of the search bar */
+.history-menu-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin: -6px -8px -6px 0;
+  color: #c4b5fd;
+  background: #211d3b;
+  border: 1px solid #343b59;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.history-menu-btn:hover,
+.history-menu-btn.open {
+  color: #ffffff;
+  background: #5429a5;
+  border-color: #8b5cf6;
+}
+
+.history-menu-btn:active {
+  transform: scale(0.94);
+}
+
+/* Small dot shows a category filter is active */
+.history-menu-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: #f472b6;
+  border: 2px solid #171e32;
+  border-radius: 50%;
+}
+
+/* Dropdown list */
+.history-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: 270px;
+  max-width: 100%;
+  padding: 8px;
+  background: #171e32;
+  border: 1px solid #343b59;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  animation: history-menu-in 0.2s ease both;
+}
+
+.history-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  color: #aab2c8;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.history-menu-item:hover {
+  color: #ffffff;
+  background: #211d3b;
+}
+
+.history-menu-item.active {
+  color: #ffffff;
+  background: #5429a5;
+}
+
+.history-menu-label {
+  flex: 1;
+}
+
+.history-menu-item.active .category-count {
+  color: #ffffff;
+  background: #7548ca;
+}
+
+@keyframes history-menu-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Light theme */
+:root[data-theme="light"] .history-menu-btn {
+  color: #6d3acb;
+  background: #ede9fe;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-menu-btn:hover,
+:root[data-theme="light"] .history-menu-btn.open {
+  color: #ffffff;
+  background: #6d3acb;
+}
+
+:root[data-theme="light"] .history-menu-dot {
+  border-color: #ffffff;
+}
+
+:root[data-theme="light"] .history-menu {
+  background: #ffffff;
+  border-color: #dce3f0;
+  box-shadow: 0 16px 40px rgba(60, 80, 140, 0.18);
+}
+
+:root[data-theme="light"] .history-menu-item {
+  color: #475569;
+}
+
+:root[data-theme="light"] .history-menu-item:hover {
+  color: #5b21b6;
+  background: #f3f0ff;
+}
+
+:root[data-theme="light"] .history-menu-item.active {
+  color: #ffffff;
+  background: #6d3acb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .history-menu {
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   TOTAL SEARCHES ABOVE THE HEADING
+========================================= */
+
+.history-total {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  background: #171e32;
+  border: 1px solid #2b3551;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-bottom: 30px;
+  margin-left: 10px;
+  margin-top: 0px;
+}
+
+.history-total-label {
+  color: #9ca3af;
+  letter-spacing: 0.5px;
+}
+
+.history-total-number {
+  color: #a78bfa;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+:root[data-theme="light"] .history-total {
+  background: #ffffff;
+  border-color: #dce3f0;
+}
+
+:root[data-theme="light"] .history-total-label {
+  color: #64748b;
+}
+
+:root[data-theme="light"] .history-total-number {
+  color: #7c3aed;
+}
+
+/* =========================================
+   ICON + TOTAL SEARCHES ON THE SAME LINE
+   Paste this at the very bottom of SearchHistory.css
+========================================= */
+
+.history-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+}
+
+/* History icon: no extra bottom space, stays level with the badge */
+.history-icon {
+  display: flex;
+  align-items: center;
+  animation: history-icon-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+}
+
+/* Total Searches badge: same line as the icon */
+.history-total {
+  margin: 0;
+}
+
+/* Heading and description go on their own lines below */
+.history-header h1 {
+  flex-basis: 100%;
+  margin: 14px 0 6px;
+}
+
+.history-header p {
+  flex-basis: 100%;
+} 
